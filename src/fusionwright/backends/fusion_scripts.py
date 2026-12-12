@@ -21,12 +21,20 @@ FO = adsk.fusion.FeatureOperations
 IN = 2.54          # cm per inch
 CM3_PER_IN3 = 16.387064
 
+def new_design():
+    """Open a new, blank Fusion design document, make it active and return its Design."""
+    app.documents.add(adsk.core.DocumentTypes.FusionDesignDocumentType)
+    d = adsk.fusion.Design.cast(app.activeProduct)
+    if d is None:
+        raise RuntimeError('Fusion did not open a new design document.')
+    return d
+
 def _find_design():
     d = adsk.fusion.Design.cast(app.activeProduct)
     if d is None and app.activeDocument is not None:
         d = adsk.fusion.Design.cast(app.activeDocument.products.itemByProductType('DesignProductType'))
     if d is None:
-        raise RuntimeError('No active Fusion design. Open or create a Design document in Fusion first.')
+        d = new_design()   # nothing open (or a non-design doc): start a blank design instead of failing
     return d
 
 design = _find_design()

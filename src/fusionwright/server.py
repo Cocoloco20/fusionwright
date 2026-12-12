@@ -96,7 +96,8 @@ def fusion_api(query: str, limit: int = 60) -> dict:
 @mcp.tool(annotations=DESTRUCTIVE)
 def fusion_run(code: str, label: str = "") -> dict:
     """Run Python inside Fusion's main thread (90 s limit). Predefined: app, ui, design, root, adsk, P3, VI, FO, IN,
-    coll(), board(name,x,y,z,sx,sy,sz) in inches. Set `result` to return data. Returns a checkpoint you can pass to
+    coll(), board(name,x,y,z,sx,sy,sz) in inches, new_design() (opens a blank design; a blank one is also opened
+    automatically when none is open). Set `result` to return data. Returns a checkpoint you can pass to
     fusion_rollback. Dangerous operations (file deletion, network, cloud save) are blocked by default."""
     _guard(code)
     before = _fusion(S.COUNT)["timeline_items"]

@@ -29,6 +29,20 @@ TOKEN_PATH = os.path.expanduser('~/.fusion-bridge-token')
 TIMEOUT = 90
 MAX_BODY = 4 * 1024 * 1024          # reject absurd request bodies
 ALLOWED_HOSTS = {'127.0.0.1:%d' % PORT, 'localhost:%d' % PORT}   # blocks DNS-rebinding style requests
+LOG_PATH = os.path.expanduser('~/.fusion-bridge.log')   # startup trail, readable without Fusion's UI
+
+
+def _log(msg):
+    """Append one timestamped line to LOG_PATH; never raises."""
+    try:
+        import time
+        with open(LOG_PATH, 'a') as f:
+            f.write('%s %s\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), msg))
+    except Exception:
+        pass
+
+
+_log('module imported (pid %d)' % os.getpid())
 
 _app = None
 _ui = None
@@ -139,6 +153,7 @@ class _Http(BaseHTTPRequestHandler):
 
 def run(context):
     global _app, _ui, _server, _event, _handler, _token
+    _log('run() called, context=%r' % (context,))
     try:
         _app = adsk.core.Application.get()
         _ui = _app.userInterface
@@ -153,13 +168,16 @@ def run(context):
         _server = ThreadingHTTPServer((HOST, PORT), _Http)
         threading.Thread(target=_server.serve_forever, daemon=True).start()
         _app.log('FusionBridge listening on %s:%d' % (HOST, PORT))
+        _log('listening on %s:%d' % (HOST, PORT))
     except Exception:
+        _log('run() FAILED:\n' + traceback.format_exc())
         if _ui:
             _ui.messageBox('FusionBridge failed to start:\n' + traceback.format_exc())
 
 
 def stop(context):
     global _server
+    _log('stop() called')
     try:
         if _server:
             _server.shutdown()
