@@ -1,5 +1,7 @@
 # fusionwright
 
+> **Archived (December 2026).** This project is no longer maintained. Use Autodesk's official **Fusion MCP Server** instead: turn it on in Fusion under *Preferences > General > API > Fusion MCP Server*, then add the **Autodesk Fusion** connector in Claude Desktop (Settings > Connectors). Setup guide: [Connecting to the Autodesk Fusion MCP Server](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-FusionDesktopMcp/files/ADSKMCP_FusionDesktopMcp_connecting_to_the_fusion_mcp_server_html.html). The code below stays available for reference.
+
 **Let an AI build in Autodesk Fusion for you.**
 
 An open-source [MCP](https://modelcontextprotocol.io) server that connects an AI assistant (Claude, ChatGPT, Cursor, anything that speaks MCP) to your live Fusion session. You describe what you want; the AI writes the Fusion code, **looks** at the result from several angles, **measures and verifies** it with Fusion's own kernel, fixes its mistakes, then renders it and exports files you can print, machine or send on. It is not tied to any kind of object: brackets, enclosures, gears, jigs, furniture, product mock-ups, anything solid.
